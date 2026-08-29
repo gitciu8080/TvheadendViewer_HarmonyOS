@@ -7,12 +7,11 @@ import pasteboard from '@ohos.pasteboard';
 import promptAction from '@ohos.promptAction';
 import { Loading } from '../../view/Loading';
 import { common, Want } from "@kit.AbilityKit";
+import { router } from "@kit.ArkUI";
 import {http} from '@kit.NetworkKit'
 import { BusinessError } from "@kit.BasicServicesKit";
 
-@Entry
 @Component
-
 export struct DVR{
 
   @State isRefreshing: boolean = false;
@@ -33,6 +32,15 @@ export struct DVR{
       promptAction.showToast({ message: '已复制到剪贴板', duration: 1500 });
     }catch (e){
       promptAction.showToast({ message: '失败', duration: 1500 });
+    }
+  }
+  /** 跳转到内置播放器播放录像 */
+  async playRecording(url:string,title:string){
+    try{
+      const link=await readPreferences('tvheadend_config',`play/ticket/${url}?title=${title}`)
+      router.pushUrl({url:'pages/Player',params:{url:link,title:title}})
+    }catch (e){
+      promptAction.showToast({ message: '获取播放地址失败', duration: 1500 });
     }
   }
   // 2. 真正的回调，名字任意，只要和 @Watch 里写的一样
@@ -123,7 +131,7 @@ export struct DVR{
                   Row(){TitleStyle({text:item.disp_extratext,level:3})}.width('100%')
                   Row(){
                     if (copy===true) {
-                      DVRBtnBuilder({copy_click:()=>this.copyLink(item.url,item.title.chi),play_click:()=>{this.copyLink(item.url,item.title.chi);this.jumpToApp('com.aloereed.aloeplayer')},del:()=>{this.Delete_Rec(item.uuid,0)}})
+                      DVRBtnBuilder({copy_click:()=>this.copyLink(item.url,item.title.chi),play_click:()=>{this.playRecording(item.url,item.title.chi)},del:()=>{this.Delete_Rec(item.uuid,0)}})
                     }else {}
                   }.width('100%').margin({top:5}).justifyContent(FlexAlign.SpaceBetween)
                 }.width('95%').padding(10)
@@ -193,7 +201,7 @@ export struct DVR{
           })
         }
       }.sticky(StickyStyle.Header).backgroundColor($r('app.color.background_sec')).padding({top:10}).borderRadius(10).height('100%')
-    }.onRefreshing(()=>{this.RefreshDVR(mode)})
+    }.onRefreshing(()=>{this.RefreshDVR(mode)}).height('100%')
   }
   build() {
     Column(){
@@ -222,7 +230,20 @@ export struct DVR{
         } else {
           Loading({ countdown: 5 })
         }
-      }
-    }.justifyContent(FlexAlign.Center).backgroundColor($r('app.color.white'))
+      }.layoutWeight(1)
+    }.justifyContent(FlexAlign.Center).backgroundColor($r('app.color.white')).height('100%')
+  }
+}
+
+// 预览专用父组件:DVR 通过 @Consume 获取页签索引,预览器不允许直接预览,
+// 需要由本组件 @Provide 提供初始值后再预览。仅用于预览器,不参与路由。
+@Entry
+@Component
+struct DVRPreview {
+  @Provide currentTabIndex: number = 2;
+  build() {
+    Column() {
+      DVR()
+    }.width('100%').height('100%').backgroundColor($r('app.color.background_sec'))
   }
 }

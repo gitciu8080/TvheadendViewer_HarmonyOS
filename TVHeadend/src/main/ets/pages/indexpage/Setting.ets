@@ -2,7 +2,6 @@ import {Settings} from '../../model/InterFace'
 import { router } from '@kit.ArkUI';
 import { TextSystem } from '../../view/style';
 
-@Entry
 @Component
 export struct setting{
   @Consume @Watch('onTabChanged') currentTabIndex: number;
@@ -49,5 +48,16 @@ export struct setting{
       }.width("95%")
       // CustomDialogUser({eventId:1234,title:'epgItem.title',Manual_Rec:this.qidai,Book:this.qidai})
     }.height('100%').width('100%')
+  }
+}
+
+@Entry
+@Component
+struct SettingPreview {
+  @Provide currentTabIndex: number = 4;
+  build() {
+    Column() {
+      setting()
+    }.width('100%').height('100%').backgroundColor($r('app.color.background_sec'))
   }
 }

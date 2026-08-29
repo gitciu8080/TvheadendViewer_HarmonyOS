@@ -224,15 +224,22 @@ struct Configuration {
           };
         }, (item: ConfigurationPage) => item.id);
         ListItem(){
+          Row(){
             Select(this.ProfileLists)
               .value(this.SelectProfile_key)
               .width('100%')
+              .borderRadius(5)
               .onSelect((index: number) => {
                 if (index >= 0 && index < this.ProfileLists.length) {
                   this.SelectProfile_key = this.ProfileLists[index].value;
                   this.writePref('profile', this.ProfileLists[index].value);
                 }
               })
+          }
+          .margin({ top: 12 })
+          .padding({ left: 12, right: 12 })
+          .width('100%');
+
         }
       }
       .layoutWeight(1);

@@ -5,13 +5,13 @@
         "name": "default",
         "type": "HarmonyOS",
         "material": {
-          "storeFile": "C:/Users/gitci/Desktop/证书/laptop.p12",
-          "storePassword": "00000019724B9465C54F82A2B517A205521D01AAEE6345E07E1AE8A66101F296CDDB88DF7047C90A57",
-          "keyAlias": "tvh",
-          "keyPassword": "000000194FFFE0C43596B1149F51AF01D49C0348011EE62954DB79998AAE5938CB5D1F569C3C0C8200",
+          "certpath": "C:\\Users\\gitci\\.ohos\\config\\default_TVHHMOS_Nchgskn6vo5A7eC4VDMD8KjhNZaEZp4JVemQAKMZlNE=.cer",
+          "keyAlias": "debugKey",
+          "keyPassword": "0000001B78B237EA0639B00D450A56E3084707837E44D83D00DDC1FF0CA3BB7DB366C6F58E562ECA775798",
+          "profile": "C:\\Users\\gitci\\.ohos\\config\\default_TVHHMOS_Nchgskn6vo5A7eC4VDMD8KjhNZaEZp4JVemQAKMZlNE=.p7b",
           "signAlg": "SHA256withECDSA",
-          "profile": "C:/Users/gitci/Desktop/证书/tvhlaptopRelease.p7b",
-          "certpath": "C:/Users/gitci/Desktop/证书/tvh.cer"
+          "storeFile": "C:\\Users\\gitci\\.ohos\\config\\default_TVHHMOS_Nchgskn6vo5A7eC4VDMD8KjhNZaEZp4JVemQAKMZlNE=.p12",
+          "storePassword": "0000001B5109702AF538893969E802D3ABE50DED08211201B05D2EBE1EB489E021B00095A33EB442A84D4F"
         }
       },
       {
@@ -32,8 +32,8 @@
       {
         "name": "default",
         "signingConfig": "default",
-        "targetSdkVersion": "5.1.1(19)",
-        "compatibleSdkVersion": "5.1.0(18)",
+        "targetSdkVersion": "6.0.0(20)",
+        "compatibleSdkVersion": "6.0.0(20)",
         "runtimeOS": "HarmonyOS",
         "buildOption": {
           "strictMode": {

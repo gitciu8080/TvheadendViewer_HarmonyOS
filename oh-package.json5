@@ -3,7 +3,8 @@
   "description": "Please describe the basic information.",
   "dependencies": {
     "@luvi/lv-markdown-in": "^3.1.5",
-    "@ohos/ijkplayer": "^2.0.6"
+    "@ohos/ijkplayer": "^2.0.6",
+    "@mpv-ohos/mpv-arkts": "^1.0.0"
   },
   "devDependencies": {},
   "dynamicDependencies": {}
