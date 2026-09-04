@@ -225,8 +225,9 @@ export struct Home {
               }.width("100%")
             }.width("100%").backgroundColor($r('app.color.white')).borderRadius(10).margin({ top: 0, bottom: 10 })
           }else {}
-        }.width("100%").justifyContent(FlexAlign.Start)}.height('100%')
-    }
+        }.width("100%").justifyContent(FlexAlign.Start).height("100%")
+      }
+    }.width('100%').height('100%').justifyContent(FlexAlign.Start)
 
 
   }

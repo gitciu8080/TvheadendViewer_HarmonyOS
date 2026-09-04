@@ -17,6 +17,8 @@ struct WebComponent {
   }
   build() {
     Column() {
+      // 沉浸式:状态栏高度避让
+      Row().width('100%').height(px2vp(AppStorage.get<number>('statusBarHeightPx') ?? 0))
       Web({ src:this.src, controller: this.controller,renderMode:RenderMode.SYNC_RENDER})
     }
   }

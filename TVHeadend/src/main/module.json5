@@ -51,6 +51,7 @@
       {
         "name": "ohos.permission.INTERNET"
       }
-    ]
+    ],
+
   }
 }

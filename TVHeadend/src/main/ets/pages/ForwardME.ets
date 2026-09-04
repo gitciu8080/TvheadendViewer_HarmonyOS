@@ -9,6 +9,8 @@ export struct ForwardME {
 
   build() {
     Column(){
+      // 沉浸式:状态栏高度避让
+      Row().width('100%').height(px2vp(AppStorage.get<number>('statusBarHeightPx') ?? 0))
       Image($r("app.media.touxiang")).borderRadius(9999).height(150).width(150).margin({top:10,bottom:10}).borderColor($r("app.color.white")).borderWidth(5)
       TextSystem({text: $r("app.string.forwardME"),level:1,txtalign:TextAlign.Center}).margin({top:10,bottom:10})
       Column(){

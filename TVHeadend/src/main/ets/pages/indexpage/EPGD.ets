@@ -81,6 +81,8 @@ struct EPGD {
   
   build() {
     Column(){
+      // 沉浸式:状态栏高度避让
+      Row().width('100%').height(px2vp(AppStorage.get<number>('statusBarHeightPx') ?? 0))
       Row(){
         TextSystem({text:"节目信息",level:1,bold:FontWeight.Bold,txtalign:TextAlign.Center}).margin({top:5,bottom:5}).width('100%')
       }.backgroundColor($r('app.color.white'))

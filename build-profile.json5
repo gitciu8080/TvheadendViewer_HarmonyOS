@@ -5,26 +5,13 @@
         "name": "default",
         "type": "HarmonyOS",
         "material": {
-          "certpath": "C:\\Users\\gitci\\.ohos\\config\\default_TVHHMOS_Nchgskn6vo5A7eC4VDMD8KjhNZaEZp4JVemQAKMZlNE=.cer",
-          "keyAlias": "debugKey",
-          "keyPassword": "0000001B78B237EA0639B00D450A56E3084707837E44D83D00DDC1FF0CA3BB7DB366C6F58E562ECA775798",
-          "profile": "C:\\Users\\gitci\\.ohos\\config\\default_TVHHMOS_Nchgskn6vo5A7eC4VDMD8KjhNZaEZp4JVemQAKMZlNE=.p7b",
+          "storeFile": "D:/TVHHMOS/.cer/releasev1.p12",
+          "storePassword": "0000001914F004BA086F549F02D6D20C045BABBBDC11BBFDE79055E1FFA3821DAD4E8866742157B949",
+          "keyAlias": "v1",
+          "keyPassword": "00000019B737A200602E5240A8640FB0CE206585E1CF98E00E79CD656B57EA3B172A1BA60618E775DE",
           "signAlg": "SHA256withECDSA",
-          "storeFile": "C:\\Users\\gitci\\.ohos\\config\\default_TVHHMOS_Nchgskn6vo5A7eC4VDMD8KjhNZaEZp4JVemQAKMZlNE=.p12",
-          "storePassword": "0000001B5109702AF538893969E802D3ABE50DED08211201B05D2EBE1EB489E021B00095A33EB442A84D4F"
-        }
-      },
-      {
-        "name": "a",
-        "type": "HarmonyOS",
-        "material": {
-          "certpath": "C:\\Users\\gitci\\.ohos\\config\\a_TvheadendViewer_HarmonyOS_r0CnGPEprvvyNVkSSO62ksuUHGMs-BKFGYf0lvv2Jm8=.cer",
-          "keyAlias": "debugKey",
-          "keyPassword": "0000001BDC11C292D2914A36E249C8E0FBC54B52698D999445A9C6FCAF579126F64387C45D139379889347",
-          "profile": "C:\\Users\\gitci\\.ohos\\config\\a_TvheadendViewer_HarmonyOS_r0CnGPEprvvyNVkSSO62ksuUHGMs-BKFGYf0lvv2Jm8=.p7b",
-          "signAlg": "SHA256withECDSA",
-          "storeFile": "C:\\Users\\gitci\\.ohos\\config\\a_TvheadendViewer_HarmonyOS_r0CnGPEprvvyNVkSSO62ksuUHGMs-BKFGYf0lvv2Jm8=.p12",
-          "storePassword": "0000001BE3BFB87854803E85C464DFB02CCBC2FB538ECE1D45FAA8DC44D26BCE2C3AD8823EE40969E630ED"
+          "profile": "D:/TVHHMOS/.cer/TVH1.0Release.p7b",
+          "certpath": "D:/TVHHMOS/.cer/v1.cer"
         }
       }
     ],
@@ -32,8 +19,8 @@
       {
         "name": "default",
         "signingConfig": "default",
-        "targetSdkVersion": "6.0.0(20)",
-        "compatibleSdkVersion": "6.0.0(20)",
+        "targetSdkVersion": "6.1.1(24)",
+        "compatibleSdkVersion": "6.1.1(24)",
         "runtimeOS": "HarmonyOS",
         "buildOption": {
           "strictMode": {

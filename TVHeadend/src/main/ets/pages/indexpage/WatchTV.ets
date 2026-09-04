@@ -299,7 +299,7 @@ export struct TV{
         if (!this.isPlaying){
           TextSystem({text:'请点击播放',color:'white',txtalign:TextAlign.Center}).zIndex(1)
         }
-      }.width('100%').height('35%').backgroundColor(Color.Black)
+      }.width('100%').height('30%').backgroundColor(Color.Black)
 
       if (this.channelList.length>0){
         this.ChannelListItem()

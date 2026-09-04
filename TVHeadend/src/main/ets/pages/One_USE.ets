@@ -17,6 +17,8 @@ struct  OneUseMD {
   build() {
     Scroll(){
       Column(){
+        // 沉浸式:状态栏高度避让
+        Row().width('100%').height(px2vp(AppStorage.get<number>('statusBarHeightPx') ?? 0))
         Markdown({mode:"rawfile",context:getContext(),rawfilePath:"OneUse.md",controller:this.markdownController,
           callback: {                 // callback 可省略
             complete: () => {

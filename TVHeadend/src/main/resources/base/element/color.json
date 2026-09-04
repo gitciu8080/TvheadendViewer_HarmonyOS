@@ -95,6 +95,10 @@
     {
       "name": "background_sec",
       "value": "#F5F5F5"
+    },
+    {
+      "name": "tab_mask",
+      "value": "#66F5F5F5"
     }
   ]
 }
