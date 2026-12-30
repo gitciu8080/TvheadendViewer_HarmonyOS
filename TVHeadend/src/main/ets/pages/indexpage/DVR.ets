@@ -91,9 +91,9 @@ export struct DVR{
 
   async Delete_Rec(uuid:string,mode:number){
     const url=await readPreferences('tvheadend_config',`api/dvr/entry/remove?uuid=${uuid}`)
-    const httpReq=http.createHttp();
+    const httpReq: http.HttpRequest = http.createHttp();
     try {
-      const response = await httpReq.request(url,{method: http.RequestMethod.GET})
+      const response: http.HttpResponse = await httpReq.request(url,{method: http.RequestMethod.GET})
       if (response.responseCode===200){
         this.RefreshDVR(mode)
         promptAction.showToast({ message: '删除成功', duration: 1500 });
@@ -101,6 +101,8 @@ export struct DVR{
     }catch (e) {
       promptAction.showToast({ message: '删除失败', duration: 1500 });
       console.error('删除DVR列表失败:', e);
+    } finally {
+      httpReq.destroy();
     }
   }
 

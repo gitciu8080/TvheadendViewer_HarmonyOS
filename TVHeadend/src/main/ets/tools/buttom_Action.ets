@@ -12,8 +12,13 @@ export async function Rec_TV(event_id:number,title:string){
   const url = await readPreferences('tvheadend_config',`api/dvr/entry/create_by_event?config_uuid=${dvr_profile}&event_id=${event_id}`)
   // console.log(url)
   // console.info('正在添加1')
-  const httpReq=http.createHttp()
-  const response= await httpReq.request(url,{method:http.RequestMethod.GET})
+  const httpReq: http.HttpRequest = http.createHttp();
+  let response: http.HttpResponse;
+  try {
+    response = await httpReq.request(url,{method:http.RequestMethod.GET})
+  } finally {
+    httpReq.destroy();
+  }
   if (response.responseCode===200) {
     if (response.result==="{}") {
       promptAction.showToast({ message: '添加过了' })
