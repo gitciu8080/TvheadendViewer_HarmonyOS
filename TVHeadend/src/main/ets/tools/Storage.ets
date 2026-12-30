@@ -43,6 +43,8 @@ export async function getStorage(): Promise<storage_output> {
     }
   } catch (error) {
     return { Storage_Used: 0, Storage_Total: 0 }
+  } finally {
+    httpReq.destroy()
   }
   return { Storage_Used: 0, Storage_Total: 0 }
 }

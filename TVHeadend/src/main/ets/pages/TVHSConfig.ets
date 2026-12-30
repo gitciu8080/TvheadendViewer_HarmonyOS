@@ -85,13 +85,17 @@ struct Configuration {
       const url = `${protocol}://${username}:${password}@${server}:${port}/api/serverinfo`;
 
       // 3. 发 HEAD 请求（只拿头，最快）
-      const httpRequest = http.createHttp();
-      const response = await httpRequest.request(url, {
-        method: http.RequestMethod.GET,
-        readTimeout: 5000,
-        header: { 'User-Agent': 'Mozilla/5.0 (Phone; OpenHarmony 5.0)AppleWebKit/537.36 (KHTML, like Gecko)Chrome/114.0.0.0 Safari/537.36 ArkWeb/4.1.6.1 Mobile HuaweiBrowser/5.0.3.351' }
-      });
-
+      const httpRequest: http.HttpRequest = http.createHttp();
+      let response: http.HttpResponse;
+      try {
+        response = await httpRequest.request(url, {
+          method: http.RequestMethod.GET,
+          readTimeout: 5000,
+          header: { 'User-Agent': 'Mozilla/5.0 (Phone; OpenHarmony 5.0)AppleWebKit/537.36 (KHTML, like Gecko)Chrome/114.0.0.0 Safari/537.36 ArkWeb/4.1.6.1 Mobile HuaweiBrowser/5.0.3.351' }
+        });
+      } finally {
+        httpRequest.destroy();
+      }
       // 4. 判断结果
       const ok = response.responseCode >= 200 && response.responseCode < 300;
       this.testResult = ok ? '服务器正常' : `连接失败(${response.responseCode})`;
